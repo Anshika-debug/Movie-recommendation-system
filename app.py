@@ -1,7 +1,7 @@
 import streamlit as st
 import pickle
 import pandas as pd
-
+import zipfile
 st.set_page_config(
     page_title="CineMatch | Movie Recommender",
     page_icon="🎬",
@@ -47,7 +47,9 @@ def recommend(movie):
 movies_dict = pickle.load(open('movie_dict.pkl', 'rb'))
 movies = pd.DataFrame(movies_dict)
 
-similarity = pickle.load(open('similarity.pkl','rb'))
+with zipfile.ZipFile('similarity_light.zip', 'r') as z:
+    with z.open('similarity_light.pkl') as f:
+        similarity = pickle.load(f)
 
 
 st.title('🎬 Movie Recommender System')
